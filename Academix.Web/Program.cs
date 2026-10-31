@@ -1,8 +1,7 @@
 using Academix.Data;
-using Academix.Serices.Core;
-using Academix.Serices.Core.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using static Academix.Web.Extensions.ServiceCollectionExtension;
 
 namespace Academix.Web
 {
@@ -13,25 +12,19 @@ namespace Academix.Web
             WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+            string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
             {
-                options.SignIn.RequireConfirmedAccount = false;
-                options.Password.RequireDigit = true;
-                options.Password.RequireLowercase = true;
-                options.Password.RequireUppercase = false;
-                options.Password.RequireNonAlphanumeric = false;
+                ConfigureAccountOptions(builder.Configuration, options);
             })
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
             builder.Services.AddControllersWithViews();
-            builder.Services.AddScoped<ISubjectService, SubjectService>();
-            builder.Services.AddScoped<IStudyTaskService, StudyTaskService>();
-            builder.Services.AddScoped<IExamService, ExamService>();
+            builder.Services.AddApplicationServices();
 
             WebApplication app = builder.Build();
 
@@ -62,6 +55,31 @@ namespace Academix.Web
                .WithStaticAssets();
 
             app.Run();
+        }
+
+        private static void ConfigureAccountOptions(ConfigurationManager configuration, IdentityOptions options)
+        {
+            /* SignIn options */
+            options.SignIn.RequireConfirmedAccount = configuration
+                .GetValue<bool>("AccountOptions:SignIn:RequireConfirmedAccount");
+
+            /* Password options */
+            options.Password.RequireDigit = configuration
+                .GetValue<bool>("AccountOptions:Password:RequireDigit"); 
+            options.Password.RequireLowercase = configuration
+                .GetValue<bool>("AccountOptions:Password:RequireLowercase"); 
+            options.Password.RequireUppercase = configuration
+                .GetValue<bool>("AccountOptions:Password:RequireUppercase"); 
+            options.Password.RequiredUniqueChars = configuration
+                .GetValue<int>("AccountOptions:Password:RequiredUniqueChars"); 
+            options.Password.RequiredLength = configuration
+                .GetValue<int>("AccountOptions:Password:RequiredLength"); 
+            options.Password.RequireNonAlphanumeric = configuration
+                .GetValue<bool>("AccountOptions:Password:RequireNonAlphanumeric");
+
+            /* User options */
+            options.User.RequireUniqueEmail = configuration
+                .GetValue<bool>("AccountOptions:User:RequireUniqueEmail");
         }
     }
 }
