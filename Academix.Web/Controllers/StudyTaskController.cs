@@ -140,26 +140,32 @@ namespace Academix.Web.Controllers
 
             if (!ModelState.IsValid)
             {
+                ViewBag.TaskId = taskId;
                 return View(inputModel);
             }
 
-            bool hasAccess = await studyTaskService.UserHasAccessToSubjectAsync(inputModel.SubjectId, userId);
+            bool hasAccess = await studyTaskService
+                .UserHasAccessToSubjectAsync(inputModel.SubjectId, userId);
 
             if (!hasAccess)
             {
                 return NotFound();
             }
 
-
-            bool edited = await studyTaskService.EditStudyTaskAsync(taskId, inputModel, userId);
+            bool edited = await studyTaskService
+                .EditStudyTaskAsync(taskId, inputModel, userId);
 
             if (!edited)
             {
                 ModelState.AddModelError(string.Empty, StudyTaskEditFailed);
+
+                ViewBag.TaskId = taskId;
                 return View(inputModel);
             }
 
-            return RedirectToAction("TasksOfSubject", new { subjectId = inputModel.SubjectId });
+            return RedirectToAction(
+                "TasksOfSubject",
+                new { subjectId = inputModel.SubjectId });
         }
 
         [HttpGet]
