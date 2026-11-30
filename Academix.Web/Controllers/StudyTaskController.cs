@@ -6,7 +6,6 @@ using static Academix.GCommon.ApplicationValidation.ApplicationValidationConstan
 
 namespace Academix.Web.Controllers
 {
-    [Authorize]
     public class StudyTaskController : BaseController
     {
         private readonly IStudyTaskService studyTaskService;

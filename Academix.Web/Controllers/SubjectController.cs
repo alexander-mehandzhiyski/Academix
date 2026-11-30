@@ -6,7 +6,6 @@ using static Academix.GCommon.ApplicationValidation.ApplicationValidationConstan
 
 namespace Academix.Web.Controllers
 {
-    [Authorize]
     public class SubjectController : BaseController
     {
         private readonly ISubjectService subjectService;
