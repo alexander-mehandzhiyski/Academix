@@ -25,7 +25,7 @@ namespace Academix.Data.Models
         [ForeignKey(nameof(Subject))]
         public int SubjectId { get; set; }
 
-        public Subject Subject { get; set; } = null!;
+        public virtual Subject Subject { get; set; } = null!;
 
         public string UserId { get; set; } = null!;
 

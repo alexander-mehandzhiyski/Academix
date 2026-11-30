@@ -22,5 +22,8 @@ namespace Academix.Data.Models
 
         public virtual ICollection<UserSubject> UserSubjects { get; set; }
             = new HashSet<UserSubject>();
+
+        public virtual ICollection<StudyNote> StudyNotes { get; set; }
+            = new HashSet<StudyNote>();
     }
 }

@@ -19,6 +19,8 @@ namespace Academix.Data
 
         public virtual DbSet<UserSubject> UsersSubjects { get; set; } = null!;
 
+        public virtual DbSet<StudyNote> StudyNotes { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);

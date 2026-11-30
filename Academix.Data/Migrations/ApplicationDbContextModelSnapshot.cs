@@ -57,6 +57,46 @@ namespace Academix.Web.Data.Migrations
                     b.ToTable("Exams");
                 });
 
+            modelBuilder.Entity("Academix.Data.Models.StudyNote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(5000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("smalldatetime");
+
+                    b.Property<DateTime?>("ModifiedOn")
+                        .HasColumnType("smalldatetime");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SubjectId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("StudyNotes");
+                });
+
             modelBuilder.Entity("Academix.Data.Models.StudyTask", b =>
                 {
                     b.Property<int>("Id")
@@ -392,6 +432,25 @@ namespace Academix.Web.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Academix.Data.Models.StudyNote", b =>
+                {
+                    b.HasOne("Academix.Data.Models.Subject", "Subject")
+                        .WithMany("StudyNotes")
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Subject");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Academix.Data.Models.StudyTask", b =>
                 {
                     b.HasOne("Academix.Data.Models.Subject", "Subject")
@@ -483,6 +542,8 @@ namespace Academix.Web.Data.Migrations
 
             modelBuilder.Entity("Academix.Data.Models.Subject", b =>
                 {
+                    b.Navigation("StudyNotes");
+
                     b.Navigation("StudyTasks");
 
                     b.Navigation("UserSubjects");

@@ -28,5 +28,12 @@ namespace Academix.GCommon.DomainValidation
 
 
         }
+        public static class StudyNote
+        {
+            public const int StudyNoteTitleMinLength = 5;
+            public const int StudyNoteTitleMaxLength = 150;
+            public const int StudyNoteContentMinLength = 5;
+            public const int StudyNoteContentMaxLength = 5000;
+        }
     }
 }
