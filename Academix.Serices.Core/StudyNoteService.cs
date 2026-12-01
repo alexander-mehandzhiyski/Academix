@@ -28,7 +28,8 @@ namespace Academix.Serices.Core
                 Title = model.Title,
                 Content = model.Content,
                 SubjectId = model.SubjectId,
-                UserId = userId
+                UserId = userId,
+                CreatedOn = DateTime.UtcNow,
             };
 
             dbContext.StudyNotes.Add(note);

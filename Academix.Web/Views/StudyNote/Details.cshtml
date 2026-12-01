@@ -1,0 +1,62 @@
+﻿@using Academix.Web.ViewModels.StudyNote;
+
+@model StudyNoteDetailsViewModel
+
+@{
+    ViewData["Title"] = "Note Details";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">@Model.Title</h1>
+            <p class="text-muted mb-0">
+                Subject: @Model.SubjectName
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a asp-action="Edit"
+               asp-route-noteId="@Model.Id"
+               class="btn btn-primary">
+                Edit
+            </a>
+
+            <a asp-action="Delete"
+               asp-route-noteId="@Model.Id"
+               class="btn btn-outline-danger">
+                Delete
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between mb-3">
+                <small class="text-muted">
+                    Created: @Model.CreatedOn.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
+                </small>
+
+                @if (Model.ModifiedOn.HasValue)
+                {
+                    <small class="text-muted">
+                        Modified: @Model.ModifiedOn.Value.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
+                    </small>
+                }
+            </div>
+
+            <hr />
+
+            <div class="note-content">
+                @Model.Content
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="MyNotes"
+           class="btn btn-outline-secondary">
+            Back to My Notes
+        </a>
+    </div>
+</div>

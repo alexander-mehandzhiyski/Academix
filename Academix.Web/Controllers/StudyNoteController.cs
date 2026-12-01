@@ -93,7 +93,7 @@ namespace Academix.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Edit(int noteId)
+        public async Task<IActionResult> Edit([FromQuery] int noteId)
         {
             string? userId = GetUserId();
 
@@ -145,7 +145,7 @@ namespace Academix.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Delete(int noteId)
+        public async Task<IActionResult> Delete([FromQuery] int noteId)
         {
             string? userId = GetUserId();
 
