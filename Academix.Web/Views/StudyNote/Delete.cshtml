@@ -1,0 +1,53 @@
+﻿@using Academix.Web.ViewModels.StudyNote
+@model StudyNoteDetailsViewModel
+
+@{
+    ViewData["Title"] = "Delete Note";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h1 class="fw-bold">Delete Note</h1>
+        <p class="text-muted">
+            Are you sure you want to delete this note?
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h4 class="fw-bold">@Model.Title</h4>
+
+            <p class="text-muted">
+                Subject: @Model.SubjectName
+            </p>
+
+            <hr />
+
+            <p class="text-muted">
+                @Model.Content
+            </p>
+
+            <div class="alert alert-warning mt-4">
+                This action cannot be undone.
+            </div>
+
+            <form asp-action="DeleteConfirmed"
+                  asp-route-noteId="@Model.Id"
+                  method="post">
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Delete Note
+                    </button>
+
+                    <a asp-action="Details"
+                       asp-route-noteId="@Model.Id"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

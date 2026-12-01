@@ -115,6 +115,9 @@ namespace Academix.Web.Controllers
                 Content = note.Content,
                 SubjectId = note.SubjectId
             };
+
+            ViewBag.NoteId = note.Id;
+
             return View(inputModel);
         }
 
@@ -130,6 +133,8 @@ namespace Academix.Web.Controllers
 
             if (!ModelState.IsValid)
             {
+                ViewBag.NoteId = noteId;
+
                 return View(inputModel);
             }
 
@@ -138,6 +143,8 @@ namespace Academix.Web.Controllers
             if (!result)
             {
                 ModelState.AddModelError(string.Empty, "Failed to edit the note.");
+                ViewBag.NoteId = noteId;
+
                 return View(inputModel);
             }
 

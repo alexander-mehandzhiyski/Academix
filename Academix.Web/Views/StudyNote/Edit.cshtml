@@ -1,0 +1,77 @@
+﻿@using Academix.Web.ViewModels.StudyNote
+@model StudyNoteInputModel
+
+@{
+    ViewData["Title"] = "Edit Note";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h1 class="fw-bold">Edit Note</h1>
+        <p class="text-muted">
+            Update your study notes.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <form asp-action="Edit"
+                  asp-route-noteId="@ViewBag.NoteId"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <input asp-for="SubjectId" type="hidden" />
+
+                <div class="mb-3">
+                    <label asp-for="Title"
+                           class="form-label fw-semibold">
+                        Note Title
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-control" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Content"
+                           class="form-label fw-semibold">
+                        Content
+                    </label>
+
+                    <textarea asp-for="Content"
+                              id="noteContent"
+                              class="form-control"
+                              rows="12"></textarea>
+
+                    <span asp-validation-for="Content"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                    <a asp-action="Details"
+                       asp-route-noteId="@ViewBag.NoteId"
+                       class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
