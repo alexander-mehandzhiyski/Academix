@@ -8,6 +8,8 @@
 
         public string Content { get; set; } = null!;
 
+        public int SubjectId { get; set; }
+
         public string SubjectName { get; set; } = null!;
 
         public DateTime CreatedOn { get; set; }

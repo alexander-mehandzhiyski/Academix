@@ -104,6 +104,7 @@ namespace Academix.Serices.Core
                     Id = sn.Id,
                     Title = sn.Title,
                     Content = sn.Content,
+                    SubjectId = sn.SubjectId,
                     SubjectName = sn.Subject.Name,
                     CreatedOn = sn.CreatedOn,
                     ModifiedOn = sn.ModifiedOn
