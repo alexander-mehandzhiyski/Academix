@@ -32,9 +32,10 @@ namespace Academix.Web
 
             using (IServiceScope scope = app.Services.CreateScope())
             {
-                RoleManager<IdentityRole> roleManager =
-                    scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                UserManager<IdentityUser> userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
+                await AdminSeeder.SeedAdminAsync(userManager);
                 await IdentitySeeder.SeedRolesAsync(roleManager);
             }
 
@@ -57,6 +58,11 @@ namespace Academix.Web
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+            app.MapControllerRoute(
+                name: "areas",
+                pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}")
+                .WithStaticAssets();
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")

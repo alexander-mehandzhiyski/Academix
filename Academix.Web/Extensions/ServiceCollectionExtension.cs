@@ -11,6 +11,7 @@ namespace Academix.Web.Extensions
             services.AddScoped<IStudyTaskService, StudyTaskService>();
             services.AddScoped<IExamService, ExamService>();
             services.AddScoped<IStudyNoteService, StudyNoteService>();
+            services.AddScoped<IAdminService, AdminService>();
 
             return services;
         }
