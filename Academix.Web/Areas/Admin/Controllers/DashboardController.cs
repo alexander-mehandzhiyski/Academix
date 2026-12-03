@@ -5,9 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Academix.Web.Areas.Admin.Controllers
 {
-    [Area("Admin")]
-    [Authorize(Roles = "Administrator")]
-    public class DashboardController : Controller
+    public class DashboardController : BaseAdminController
     {
         private readonly IAdminService adminService;
 

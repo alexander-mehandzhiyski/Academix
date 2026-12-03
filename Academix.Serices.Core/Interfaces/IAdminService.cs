@@ -8,5 +8,7 @@ namespace Academix.Serices.Core.Interfaces
     public interface IAdminService
     {
         Task<AdminDashboardViewModel> GetDashboardDataAsync();
+
+        Task<AdminUsersViewModel> GetAllUsersAsync(string? searchTerm, int page, int pageSize);
     }
 }

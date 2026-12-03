@@ -19,6 +19,52 @@ namespace Academix.Serices.Core
             this.dbContext = dbContext;
             this.userManager = userManager;
         }
+
+        public async Task<AdminUsersViewModel> GetAllUsersAsync(string? searchTerm, int page, int pageSize)
+        {
+            IQueryable<IdentityUser> usersQuery = userManager.Users;
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                usersQuery = usersQuery.Where(u =>
+                    u.Email != null &&
+                    u.Email.Contains(searchTerm));
+            }
+
+            int totalUsers = await usersQuery.CountAsync();
+
+            int totalPages = (int)Math.Ceiling(
+                (double)totalUsers / pageSize);
+
+            List<IdentityUser> users = await usersQuery
+                .OrderBy(u => u.Email)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            List<AdminUserViewModel> userViewModels = new();
+
+            foreach (IdentityUser user in users)
+            {
+                IList<string> roles = await userManager.GetRolesAsync(user);
+
+                userViewModels.Add(new AdminUserViewModel
+                {
+                    Id = user.Id,
+                    Email = user.Email ?? string.Empty,
+                    Role = roles.FirstOrDefault() ?? "No role"
+                });
+            }
+
+            return new AdminUsersViewModel
+            {
+                Users = userViewModels,
+                SearchTerm = searchTerm,
+                CurrentPage = page,
+                TotalPages = totalPages
+            };
+        }
+
         public async Task<AdminDashboardViewModel> GetDashboardDataAsync()
         {
             return new AdminDashboardViewModel
