@@ -5,6 +5,20 @@
     ViewData["Title"] = "Manage Users";
 }
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
 <div class="container mt-5">
     <h2>Manage Users</h2>
 
@@ -40,6 +54,7 @@
                 <th>Email</th>
                 <th>Role</th>
                 <th>User ID</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -50,6 +65,43 @@
                     <td>@user.Email</td>
                     <td>@user.Role</td>
                     <td><small>@user.Id</small></td>
+                    <td>
+                        <form asp-area="Admin"
+                              asp-controller="Users"
+                              asp-action="ChangeRole"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="userId"
+                                   value="@user.Id" />
+
+                            <select name="newRole" class="form-select mb-2">
+                                @if (user.Role == "User")
+                                {
+                                    <option value="User" selected>User</option>
+                                }
+                                else
+                                {
+                                    <option value="User">User</option>
+                                }
+
+                                @if (user.Role == "Administrator")
+                                {
+                                    <option value="Administrator" selected>Administrator</option>
+                                }
+                                else
+                                {
+                                    <option value="Administrator">Administrator</option>
+                                }
+                            </select>
+
+                            <button type="submit" class="btn btn-sm btn-primary">
+                                Update Role
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>

@@ -20,6 +20,67 @@ namespace Academix.Serices.Core
             this.userManager = userManager;
         }
 
+        public async Task<bool> ChangeUserRoleAsync(string userId, string newRole, string currentAdminId)
+        {
+            if (newRole != "Administrator" && newRole != "User")
+            {
+                return false;
+            }
+
+            IdentityUser? user = await userManager.FindByIdAsync(userId);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            if (userId == currentAdminId && newRole != "Administrator")
+            {
+                return false;
+            }
+
+            IList<string> currentRoles = await userManager.GetRolesAsync(user);
+
+            if (currentRoles.Contains(newRole))
+            {
+                return true;
+            }
+
+            if (currentRoles.Contains("Administrator") && newRole != "Administrator")
+            {
+                IList<IdentityUser> administrators = await userManager.GetUsersInRoleAsync("Administrator");
+
+                if (administrators.Count <= 1)
+                {
+                    return false;
+                }
+            }
+
+            if (currentRoles.Any())
+            {
+                IdentityResult removeResult = await userManager.RemoveFromRolesAsync(user, currentRoles);
+
+                if (!removeResult.Succeeded)
+                {
+                    return false;
+                }
+            }
+
+            IdentityResult addResult =  await userManager.AddToRoleAsync(user, newRole);
+
+            if (!addResult.Succeeded)
+            {
+                if (currentRoles.Any())
+                {
+                    await userManager.AddToRolesAsync(user, currentRoles);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+
         public async Task<AdminUsersViewModel> GetAllUsersAsync(string? searchTerm, int page, int pageSize)
         {
             IQueryable<IdentityUser> usersQuery = userManager.Users;
@@ -52,7 +113,7 @@ namespace Academix.Serices.Core
                 {
                     Id = user.Id,
                     Email = user.Email ?? string.Empty,
-                    Role = roles.FirstOrDefault() ?? "No role"
+                    Role = string.Join(", ", roles)
                 });
             }
 

@@ -10,5 +10,7 @@ namespace Academix.Serices.Core.Interfaces
         Task<AdminDashboardViewModel> GetDashboardDataAsync();
 
         Task<AdminUsersViewModel> GetAllUsersAsync(string? searchTerm, int page, int pageSize);
+
+        Task<bool> ChangeUserRoleAsync(string userId, string newRole, string currentAdminId);
     }
 }
