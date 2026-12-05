@@ -63,6 +63,11 @@
         </nav>
     </header>
 
+    @if (ViewContext.RouteData.Values["area"]?.ToString() == "Admin")
+    {
+        <partial name="~/Areas/Admin/Views/Shared/Partials/_AdminNavigation.cshtml" />
+    }
+
     <div class="container academix-container page-container">
         <main role="main" class="page-content">
             @RenderBody()

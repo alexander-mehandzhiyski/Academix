@@ -2105,3 +2105,31 @@ a:focus-visible {
     font-size: 0.78rem;
     line-height: 1.5;
 }
+
+.admin-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    border-radius: 10px;
+    color: #4169e1;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+    .admin-navigation a:hover {
+        background: #30466d;
+        color: #ffffff;
+    }
+
+    .admin-navigation a.active {
+        background: #4169e1;
+        color: #ffffff;
+    }
+
+    .admin-navigation a span {
+        color: inherit;
+        font-size: 20px;
+    }

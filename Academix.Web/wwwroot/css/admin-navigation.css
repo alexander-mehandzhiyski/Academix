@@ -1,0 +1,23 @@
+﻿.admin-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 24px;
+    background: #f5f6fa;
+}
+
+    .admin-navigation a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        color: #172554;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .admin-navigation a:hover {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
