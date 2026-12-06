@@ -109,5 +109,90 @@ namespace Academix.Serices.Core
 
             return true;
         }
+
+        public async Task<IEnumerable<SubjectViewModel>> GetAllSubjectsForAdminAsync()
+        {
+            return await dbContext.Subjects
+                .AsNoTracking()
+                .Select(s => new SubjectViewModel
+                {
+                    Id = s.Id,
+                    Name = s.Name,
+                    Description = s.Description ?? string.Empty,
+                    IsAdded = false
+                })
+                .ToListAsync();
+        }
+
+        public async Task<bool> CreateSubjectAsync(SubjectInputModel model)
+        {
+            bool exists = await dbContext.Subjects.AnyAsync(s => s.Name.ToLower() == model.Name.Trim().ToLower());
+
+            if (exists)
+            {
+                return false;
+            }
+
+            Subject subject = new Subject
+            {
+                Name = model.Name.Trim(),
+                Description = model.Description?.Trim()
+            };
+
+            await dbContext.Subjects.AddAsync(subject);
+            await dbContext.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> EditSubjectAsync(int subjectId, SubjectInputModel model)
+        {
+            Subject? subject = await dbContext.Subjects.FirstOrDefaultAsync(s => s.Id == subjectId);
+
+            if (subject == null)
+            {
+                return false;
+            }
+
+            bool duplicateName = await dbContext.Subjects
+                .AnyAsync(s => s.Id != subjectId 
+                && s.Name.ToLower() == model.Name.Trim().ToLower());
+
+            if(duplicateName)
+            {
+                return false;
+            }
+
+            subject.Name = model.Name.Trim();
+            subject.Description = model.Description?.Trim();
+
+            await dbContext.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> DeleteSubjectAsync(int subjectId)
+        {
+            Subject? subject = await dbContext.Subjects.FirstOrDefaultAsync(s => s.Id == subjectId);
+
+            if (subject == null)
+            {
+                return false;
+            }
+
+            bool hasDependencies = await dbContext.UsersSubjects.AnyAsync(us => us.SubjectId == subjectId)
+                || await dbContext.StudyTasks.AnyAsync(st => st.SubjectId == subjectId)
+                || await dbContext.StudyNotes.AnyAsync(sn => sn.SubjectId == subjectId);
+
+            if (hasDependencies)
+            {
+                return false;
+            }
+
+            dbContext.Subjects.Remove(subject);
+            await dbContext.SaveChangesAsync();
+
+            return true;
+        }
     }
 }

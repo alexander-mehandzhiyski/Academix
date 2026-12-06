@@ -53,6 +53,17 @@
                                 My Subjects
                             </a>
                         </li>
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Admin"
+                                   asp-controller="Dashboard"
+                                   asp-action="Index">
+                                    Admin Dashboard
+                                </a>
+                            </li>
+                        }
                     </ul>
 
                     <div class="academix-account">
