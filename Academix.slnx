@@ -3,6 +3,7 @@
   <Project Path="Academix.Data/Academix.Data.csproj" />
   <Project Path="Academix.GCommon/Academix.GCommon.csproj" />
   <Project Path="Academix.Serices.Core/Academix.Serices.Core.csproj" />
+  <Project Path="Academix.Tests/Academix.Tests.csproj" Id="a6c60ca0-1856-4d6b-8d1b-17b5fd5e352c" />
   <Project Path="Academix.Web.ViewModels/Academix.Web.ViewModels.csproj" />
   <Project Path="Academix.Web/Academix.Web.csproj" />
 </Solution>
