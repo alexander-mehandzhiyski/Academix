@@ -36,7 +36,7 @@ namespace Academix.Web
                 UserManager<IdentityUser> userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
                 await IdentitySeeder.SeedRolesAsync(roleManager);
-                await AdminSeeder.SeedAdminAsync(userManager);
+                await AdminSeeder.SeedAdminAsync(userManager, builder.Configuration);
             }
 
             // Configure the HTTP request pipeline.
