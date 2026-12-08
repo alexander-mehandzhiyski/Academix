@@ -143,7 +143,7 @@ Academix/
 │   ├── RoleSeeding/
 │   └── ApplicationDbContext.cs
 │
-├── Academix.Serices.Core/
+├── Academix.Services.Core/
 │   ├── Interfaces/
 │   ├── SubjectService.cs
 │   ├── StudyTaskService.cs
