@@ -1,74 +1,227 @@
 # Academix
 
-*Academix* is an ASP.NET Core MVC web application designed to help students organize their academic activities, manage subjects, plan study tasks, and prepare for upcoming exams.
+**Academix** is an ASP.NET Core MVC web application designed to help students organize their academic activities, manage subjects, plan study tasks, keep study notes, and prepare for upcoming exams.
 
-Developed as part of the **SoftUni ASP.NET Fundamentals** course, the project focuses on clean architecture, database management, authentication, and validation.
+The application provides a centralized environment for academic planning, combining personal study management with administrative functionality.
 
-**Table of Contents**
+Developed as part of the SoftUni ASP.NET course, Academix demonstrates layered architecture, object-oriented programming, database management, authentication, authorization, validation, and automated testing.
+
+---
+
+## Table of Contents
+
 - [About the Project](#about-the-project)
 - [Technologies Used](#technologies-used)
+- [Key Features](#key-features)
+- [Architecture](#architecture)
+- [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-- [Features](#features)
-- [Usage](#usage)
-- [Database Setup](#database-setup)
 - [Configuration](#configuration)
+- [Database Setup](#database-setup)
+- [Testing](#testing)
+- [Security and Validation](#security-and-validation)
 - [Future Improvements](#future-improvements)
 - [Contact](#contact)
 
-**About the Project**
+---
 
-Academix is a student-oriented web application that provides a centralized place for organizing academic activities.
-Users can browse subjects, add subjects to their personal collection, create and manage study tasks, and organize upcoming exams. The application also supports user authentication and uses authorization checks to protect user-specific data.
+## About the Project
 
-The project follows the Model-View-Controller(MVC) pattern and separates database access, business logic, view models, and presentation into different projects.
+Academix is a student-oriented web application that provides tools for organizing and tracking academic activities.
 
-**Technologies Used**
+Users can browse a shared catalog of subjects, add subjects to their personal collections, create and manage study tasks, maintain study notes, and schedule upcoming exams.
 
-| Technology               | Version                     | Purpose                                                |
-| ------------------------ | --------------------------- | ------------------------------------------------------ |
-| C#                       | 14.0                        | Main programming language                              |
-| .NET                     | 10.0                        | Application platform                                   |
-| ASP.NET Core MVC         | 10.0                        | Web application architecture                           |
-| Entity Framework Core    | 10.0.13                     | Object-relational mapping and database access          |
-| Microsoft SQL Server     | 2025 (17.0.1000.7)          | Relational database                                    |
-| ASP.NET Core Identity    | 10.0.13                     | User authentication and account management             |
-| Razor Views              | 10.0                        | Dynamic HTML rendering                                 |
-| HTML5 and CSS3           | -                           | Page structure and styling                             |
-| Bootstrap                | Verify                      | Responsive layout and UI components                    |
-| JavaScript               | ES version depends on usage | Client-side functionality                              |
-| Dependency Injection     | Built-in                    | Service registration and dependency management         |
-| Asynchronous Programming | C# async/await              | Asynchronous database operations                       |
+The application also includes an administrative area where administrators can manage users, assign roles, and maintain the global subject catalog.
 
-## ✅ Prerequisites
+Academix follows the Model-View-Controller (MVC) pattern and uses a layered architecture to separate data access, business logic, validation, and presentation concerns.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| C# 14 | Main programming language |
+| .NET 10 | Application platform |
+| ASP.NET Core MVC | Web application framework |
+| Entity Framework Core | Object-relational mapping and database access |
+| Microsoft SQL Server | Relational database |
+| ASP.NET Core Identity | Authentication and account management |
+| Role-based Authorization | Access control for users and administrators |
+| Razor Views | Dynamic HTML rendering |
+| HTML5 and CSS3 | Page structure and styling |
+| Bootstrap | Responsive layout and UI components |
+| JavaScript | Client-side functionality |
+| Dependency Injection | Service registration and dependency management |
+| LINQ | Data querying |
+| Asynchronous Programming | Non-blocking database operations |
+| xUnit | Unit testing |
+| EF Core InMemory | Isolated database testing |
+
+## Key Features
+
+### Subject Management
+- Browse the available subject catalog.
+- Add subjects to a personal collection.
+- View subject details.
+- Remove subjects from the personal collection.
+- Manage the global subject catalog through the Admin Area.
+
+### Study Task Management
+- Create study tasks for selected subjects.
+- View tasks associated with a subject.
+- Edit task details and deadlines.
+- Mark tasks as completed or incomplete.
+- Delete tasks.
+- Validate task deadlines.
+
+### Study Notes
+- Create personal study notes.
+- View and manage existing notes.
+- Edit note titles and content.
+- Delete notes.
+- Associate notes with the user's selected subjects.
+
+### Exam Management
+- Schedule exams for selected subjects.
+- Set grades.
+- View upcoming exams.
+- Edit exam details.
+- Delete exams.
+- Validate exam dates.
+
+### Authentication and Authorization
+- User registration and login.
+- ASP.NET Core Identity integration.
+- Separate User and Administrator roles.
+- Role-based access to administrative functionality.
+- Protection of user-specific resources.
+
+### Administration
+- Administrative dashboard with application statistics.
+- User management.
+- Search and pagination for users.
+- Role management.
+- Global subject catalog management.
+- Protection against unauthorized administrative operations.
+
+## Architecture
+
+Academix uses a layered architecture that separates responsibilities and promotes maintainability, reusability, and loose coupling.
+
+The solution is divided into the following projects:
+
+| Project | Responsibility |
+|---|---|
+| `Academix.Data.Models` | Domain entities and data models |
+| `Academix.Data` | Database context, Entity Framework Core configurations, migrations, and data seeding |
+| `Academix.Serices.Core` | Business logic, service implementations, and service interfaces |
+| `Academix.Web.ViewModels` | View models, input models, and validation attributes |
+| `Academix.GCommon` | Shared application and domain validation |
+| `Academix.Web` | MVC controllers, Razor Views, Identity, Areas, and application configuration |
+| `Academix.Tests` | Automated unit tests for business logic |
+
+### Architectural Principles
+
+- Separation of concerns through dedicated projects and layers.
+- Dependency Injection for managing application dependencies.
+- Service Layer for encapsulating business logic.
+- Entity Framework Core for database operations.
+- Asynchronous programming for database access.
+- ViewModels for separating presentation models from database entities.
+- Interface-based service abstractions to reduce coupling.
+
+## Project Structure
+
+```text
+Academix/
+│
+├── Academix.Data.Models/
+│
+├── Academix.Data/
+│   ├── Configuration/
+│   ├── Migrations/
+│   ├── RoleSeeding/
+│   └── ApplicationDbContext.cs
+│
+├── Academix.Serices.Core/
+│   ├── Interfaces/
+│   ├── SubjectService.cs
+│   ├── StudyTaskService.cs
+│   ├── StudyNoteService.cs
+│   ├── ExamService.cs
+│   └── AdminService.cs
+│
+├── Academix.Web.ViewModels/
+│   ├── Admin/
+│   ├── Exam/
+│   ├── StudyNote/
+│   ├── StudyTask/
+│   ├── Subject/
+│   └── CustomValidationAttribute/
+│
+├── Academix.GCommon/
+│   ├── ApplicationValidation/
+│   └── DomainValidation/
+│
+├── Academix.Web/
+│   ├── Areas/
+│   │   └── Admin/
+│   │       ├── Controllers/
+│   │       └── Views/
+│   ├── Controllers/
+│   ├── Views/
+│   ├── Extensions/
+│   ├── wwwroot/
+│   ├── appsettings.json
+│   └── Program.cs
+│
+└── Academix.Tests/
+    ├── SubjectServiceTests.cs
+    ├── StudyTaskServiceTests.cs
+    ├── StudyNoteServiceTests.cs
+    ├── ExamServiceTests.cs
+    └── AdminServiceTests.cs
+```
+
+*Note: The structure above summarizes the main projects and files. Additional folders and files are omitted for readability.*
+
+## Prerequisites
 
 Before running Academix, make sure you have:
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [Visual Studio](https://visualstudio.microsoft.com/) with the ASP.NET and web development workload
-- [SQL Server](https://www.microsoft.com/en-us/sql-server) or SQL Server Express
-- [Git](https://git-scm.com/)
+- .NET 10 SDK.
+- Visual Studio with the ASP.NET and web development workload.
+- Microsoft SQL Server or SQL Server Express.
+- Git.
 
-**Getting Started**
+## Getting Started
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/alexander-mehandzhiyski/Academix.git
 cd Academix
 ```
 
-### 2. Open the solution
-  -Open `Academix.slnx` in Visual Studio.
-  -Restore the NuGet packages and build the solution.
+### 2. Open the Solution
 
-### 3. Configure the database
-  -Configure the SQL Server connection string in the appropriate application configuration file. See [Configuration](#configuration) below.
+Open `Academix.slnx` in Visual Studio.
 
-### 4. Apply database migrations
-  -In Visual Studio, open **Tools → NuGet Package Manager → Package Manager Console**.
-  -Set `Academix.Data` as the **Default project** and run:
+Restore the NuGet packages and build the solution.
+
+### 3. Configure the Database
+
+Configure the SQL Server connection string for the `Academix.Web` project.
+
+See the [Configuration](#configuration) section for details.
+
+### 4. Apply Database Migrations
+
+In Visual Studio, open:
+
+**Tools → NuGet Package Manager → Package Manager Console**
+
+Set `Academix.Data` as the Default Project and run:
 
 ```powershell
 Update-Database -Project Academix.Data -StartupProject Academix.Web
@@ -76,9 +229,9 @@ Update-Database -Project Academix.Data -StartupProject Academix.Web
 
 This applies the existing Entity Framework Core migrations to the configured database.
 
-### 5. Run the application
+### 5. Run the Application
 
-Set `Academix.Web` as the **startup project** and run the application using Visual Studio.
+Set `Academix.Web` as the startup project and run the application using Visual Studio.
 
 Alternatively, from the solution directory, run:
 
@@ -86,134 +239,130 @@ Alternatively, from the solution directory, run:
 dotnet run --project Academix.Web
 ```
 
-Open the local URL displayed in the console.
+Open the local URL displayed by the application.
 
-**Project Structure**
+## Configuration
 
-The solution is organized into separate projects to improve maintainability and separation of concerns.
+Academix requires a valid SQL Server connection string and administrator credentials for initial administrator seeding.
 
-```text
-Academix/
-├── Academix.Data.Models 
-├── Academix.Data/
-│   ├── Configuration/
-│   └── Migrations/
-│   ├── ApplicationDbContext
-├── Academix.Serices.Core/
-│   ├── Interfaces/
-│   └── ExamService
-│   └── StudyTaskService
-│   └── SubjectService
-├── Academix.Web.ViewModels/
-│   ├── CustomValidationAttribute/
-│   ├── Exam/
-│   ├── StudyTask/
-│   └── Subject/
-├── Academix.GCommon/
-│   ├── ApplicationValidation/
-│   └── DomainValidation/
-└── Academix.Web/
-    ├── Controllers/
-    ├── Views/
-    ├── wwwroot/
-    ├── appsettings.json
-    └── Program.cs
+Sensitive configuration should be stored outside the source code repository.
+
+### Using User Secrets
+
+In Visual Studio:
+
+1. Right-click the `Academix.Web` project.
+2. Select **Manage User Secrets**.
+3. Configure the following values in `secrets.json`:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "YOUR_SQL_SERVER_CONNECTION_STRING"
+  },
+  "AdminCredentials": {
+    "Email": "YOUR_ADMIN_EMAIL",
+    "Password": "YOUR_ADMIN_PASSWORD"
+  }
+}
 ```
 
-*Note: The structure above summarizes the main projects and folders. Individual files and additional folders may vary.*
+Replace the placeholder values with your local configuration.
 
-**Features**
+User Secrets are intended for local development and are not committed to the repository.
 
-### Subject Management
+For production environments, use an appropriate secure configuration provider, such as environment variables or a managed secrets service.
 
-- Browse available subjects.
-- Add subjects to a personal collection.
-- View subject details.
-- Remove subjects from the personal collection.
-
-### Study Task Management
-
-- Create study tasks for selected subjects.
-- View tasks associated with a subject.
-- Edit task details and deadlines.
-- Mark tasks as completed or incomplete.
-- Delete tasks.
-
-### Exam Management
-
-- Create schedule exams for selected subjects.
-- Set target grades.
-- View upcoming exams.
-- Edit exam details.
-- Delete exams.
-
-### Authentication and Authorization
-
-- User registration and login through ASP.NET Core Identity.
-- Authorization checks for subject, task, and exam operations.
-
-### Validation
-
-- Server-side model validation.
-- Business rules for task deadlines and exam dates.
-- Client-side validation configured.
-
-## Usage
-
-1. Register an account or log in.
-2. Browse the available subjects.
-3. Add subjects to your personal collection.
-4. Open a subject to manage its study tasks.
-5. Create tasks, set deadlines, and update their completion status.
-6. Schedule exams and set target grades.
-7. Edit or remove tasks and exams when necessary.
-
-Available actions depend on the user's authentication status to the selected subject.
+**Security:** Never commit passwords, private credentials, or other sensitive configuration values to GitHub.
 
 ## Database Setup
 
 Academix uses Entity Framework Core with a Code-First approach and Microsoft SQL Server.
 
-The database context is `ApplicationDbContext`, located in the data project.
+The database context is `ApplicationDbContext`, located in the `Academix.Data` project.
 
-To create or update the database, apply the migrations included in the repository:
+The database includes entities and relationships for:
+
+- Subjects
+- User-subject associations
+- Study tasks
+- Study notes
+- Exams
+- ASP.NET Core Identity users and roles
+
+Database schema changes are managed through Entity Framework Core migrations.
+
+To create or update the database, apply the migrations:
 
 ```powershell
 Update-Database -Project Academix.Data -StartupProject Academix.Web
 ```
 
-The database schema is managed through Entity Framework Core migrations.
+The application also initializes the required Identity roles and administrator account during startup.
 
-## Configuration
+## Testing
 
-The application requires a valid SQL Server connection string.
+Academix includes an automated unit testing project built with **xUnit** and **Entity Framework Core InMemory**.
 
-Configure the `DefaultConnection` entry in the appropriate configuration file used by `Academix.Web`.
+The tests focus on verifying service-layer business logic, including successful operations, validation rules, ownership checks, and access restrictions.
 
-Example format:
+### Test Coverage
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=myServerAddress;Database=myDataBase;Trusted_Connection=True;Encrypt=False;"
-  }
-}
-```
+| Service | Unit Tests |
+|---|---:|
+| SubjectService | 18 |
+| StudyTaskService | 15 |
+| StudyNoteService | 11 |
+| ExamService | 16 |
+| AdminService | 12 |
+| **Total** | **72** |
 
-Replace the placeholder with a connection string suitable for your local SQL Server installation.
+### Code Coverage Results
 
-**Security:** Do not commit passwords, private credentials, or other sensitive information to the repository. Use local development configuration or environment variables for secrets.
+The measured coverage for `Academix.Serices.Core` is:
 
-If additional configuration is required by your local setup, document it before running the application.
+| Metric | Coverage |
+|---|---:|
+| Block Coverage | 99.3% |
+| Line Coverage | 95.8% |
+
+These results demonstrate extensive automated coverage of the service-layer business logic.
+
+To run the tests in Visual Studio, open **Test Explorer** and select **Run All Tests**.
+
+## Security and Validation
+
+Academix implements several mechanisms to protect application data and enforce business rules.
+
+### Authentication and Authorization
+- ASP.NET Core Identity for user authentication.
+- Role-based authorization for administrative functionality.
+- Authorization checks for user-specific resources.
+- Restrictions preventing users from managing other users' data.
+
+### Request and Data Protection
+- Anti-forgery validation for form submissions.
+- Server-side model validation.
+- Client-side validation.
+- Protection against unauthorized resource modifications.
+- Entity Framework Core parameterized queries for database operations.
+
+### Business Validation
+- Required fields and length restrictions.
+- Validation of task deadlines and exam dates.
+- Subject access verification.
+- Ownership checks before editing or deleting personal resources.
 
 ## Future Improvements
 
 Potential future enhancements include:
 
-- Study progress statistics and dashboards.
-- Improved academic planning tools.
+- Advanced study progress statistics and analytics.
+- Improved academic planning and scheduling.
+- Real-time notifications using SignalR.
 - Additional filtering and sorting options.
-- Further improvements to the user experience.
+- Further UI and user experience improvements.
+- Cloud deployment and application monitoring.
 
 ## Contact
 
@@ -223,6 +372,4 @@ GitHub: [alexander-mehandzhiyski](https://github.com/alexander-mehandzhiyski)
 
 Project Repository: [Academix](https://github.com/alexander-mehandzhiyski/Academix)
 
----
-
-*Developed as part of the SoftUni ASP.NET Fundamentals course.*
+Developed as part of the SoftUni ASP.NET course.
